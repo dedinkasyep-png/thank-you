@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenangan Terakhir</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* MENGGANTI BACKGROUND DI SINI */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                              url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1932&auto=format&fit=crop'); 
+            
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .content {
+            padding: 20px;
+            max-width: 700px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: lighter;
+            letter-spacing: 5px;
+            animation: fadeIn 3s ease-in;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            animation: fadeIn 5s ease-in;
+        }
+
+        .btn-play {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.5s;
+            letter-spacing: 2px;
+        }
+
+        .btn-play:hover {
+            background: white;
+            color: black;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content">
+        <h1 id="judul">Selesai.</h1>
+        <p id="teks">
+            "Thankyou for everythink, hiduplah dengan baik dan, <br>
+            bahagia. dan akulah salahsatu orang yang ingin melihatmu mu
+            selalu baik baik saja, aku hanyalah orang yang kurang memahamimu dengan baik.
+            terimakasih telah menerimaku dengan baik. dan sekarang saatnya untuk kamu bahagia,
+            temukan bahagiamu dengan orang barumu.
+            aku akan selalu senang melihatmu bahagia walau tidak ada aku di dalamnya. <br><br>
+            i hope you happy every time"
+    
+        </p>
+        
+        <button class="btn-play" onclick="mulai()">MULAI KENANGAN</button>
+
+        <audio id="lagu" loop>
+            <source src="C:\Users\dedin\Downloads\Idgitaf - Sedia Aku Sebelum Hujan (Official Lyric Video).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        function mulai() {
+            var musik = document.getElementById("lagu");
+            var tombol = document.querySelector(".btn-play");
+            
+            if (musik.paused) {
+                musik.play();
+                tombol.innerHTML = "JEDA MUSIK";
+                document.getElementById("judul").innerHTML = "Sampai Jumpa";
+            } else {
+                musik.pause();
+                tombol.innerHTML = "PUTAR MUSIK";
+            }
+        }
+    </script>
+
+</body>
+</html>
